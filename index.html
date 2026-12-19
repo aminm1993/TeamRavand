@@ -251,7 +251,7 @@ section[id]{scroll-margin-top:85px}
 <h2>از تحویل کار تا تصمیم مدیر</h2>
 <p>در پروژه فرضی فروشگاه باران، لیلا صفحه محصول را تحویل می‌دهد. نقش و گزینه‌های داخل گوشی را انتخاب کنید تا همین کار را از دید هر نفر ببینید.</p>
 <div id="roles"></div>
-<p><button id="inspect" class="button button-primary">دیدن جزئیات کار و بررسی تحویل</button><br>برای دیدن دکمه‌های تایید و برگشت، داخل پیام کار پایین بروید. برای دیدن ادامه منوی مدیر، داخل صفحه‌کلید گوشی به پایین بروید. این شبیه‌سازی با داده نمونه است. انتخاب‌ها فقط روی همین صفحه نمایش داده می‌شوند.</p>
+<p><button id="inspect" class="button button-primary">دیدن جزئیات کار و بررسی تحویل</button> <button id="all-tasks">🗂️ کارهای همه</button><br>برای دیدن دکمه‌های تایید و برگشت، داخل پیام کار پایین بروید. برای دیدن ادامه منوی مدیر، داخل صفحه‌کلید گوشی به پایین بروید. این شبیه‌سازی با داده نمونه است. انتخاب‌ها فقط روی همین صفحه نمایش داده می‌شوند.</p>
 <a class="button button-primary" href="#contact">درخواست دمو برای تیم من</a>　<a href="#bot-gallery">دیدن ۴۵ نمای ربات</a></div>
 <div class="device bale" id="task-demo">
 <div class="bar"><i></i><div>تیم روند | دستیار پروژه<small>بازو</small></div></div>
@@ -858,7 +858,52 @@ function openCard(view=-1){
  }
  back.before(box);wall.scrollTop=view===-2?wall.scrollHeight:0
 }
+let names="سارا نیک‌پی|آرش نیکان|مریم آذر|پویا مهر|لیلا بهار|رضا کیان|هلیا تابان|مانی نیک".split('|'), topics="طراحی صفحه محصول|اتصال درگاه پرداخت|عکاسی محصولات|سرعت سایت|کمپین افتتاح|آموزش فروش|فرم سفارش|گزارش فروش|جستجوی کالا|راهنمای خرید".split('|'), tasks=Array.from({length:50},(_,i)=>({code:'T-'+(101+i),desc:['تحلیل نیازهای ','تهیه نمونه اولیه ','اجرای ','آزمون نهایی ','تحویل '][Math.floor(i/10)]+topics[i%10],people:[names[i%8]], week:1+Math.floor(i/10),stream:topics[i%10],start:1+Math.floor(i/10)*7,due:5+Math.floor(i/10)*7+i%6,status:i<17?'done':i<24?'review':i<26?'blocked':i<35?'doing':'todo',doneDay:i<17?5+i%9:null,reviewDay:i>=17&&i<24?16:null,detail:{},priority:'normal'}))
+const fa=n=>n.toLocaleString('fa-IR')
+const late=t=>t.status!=='done'&&t.due<17
+const labels={done:'انجام‌شده',doing:'در حال انجام',blocked:'مشکل دارد',review:'منتظر بررسی',todo:'شروع نشده'}
+const filters={'باز':t=>t.status!=='done','دیرکرده':late,'در حال انجام':t=>t.status==='doing','منتظر بررسی':t=>t.status==='review','به‌زودی':t=>t.status!=='done'&&t.due>=17&&t.due<=20,'انجام‌شده':t=>t.status==='done','همه':()=>true}
+function directory(filter='باز',person='',week=0,mode=''){
+ device.classList.add('reading','directory')
+ document.querySelectorAll('.device .decision').forEach(el=>el.remove())
+ document.querySelector('#cmd').textContent='🗂️ کارهای همه'
+ const box=document.createElement('div')
+ box.className='decision taskButtons'
+ function add(text,fn,cls='',active=false){
+  const b=document.createElement('button')
+  b.className='action '+cls;b.textContent=text;b.onclick=fn
+  if(active)b.setAttribute('aria-pressed','true')
+  box.append(b)
+ }
+ const list=tasks.filter(filters[filter]).filter(t=>!week||t.week===week)
+ const count=ts=>fa(ts.length)+(ts.some(late)?' 🔴 '+fa(ts.filter(late).length):'')
+ const title='🗂️ کارهای همه · '+filter+(week?' · هفته '+fa(week):'')
+ let body=title+'\nـــــــــــــــــــــــــــــــــــ\n'
+ if(person){
+  const mine=list.filter(t=>t.people.includes(person))
+  body+=person+' · '+count(mine)+'\n\n'+mine.map(t=>t.code+' · '+t.desc+'\n'+labels[t.status]+' · مهلت روز '+fa(t.due)+(late(t)?' 🔴':'')).join('\n\n')
+  if(mine.some(t=>t.code==='T-121'))add('🟣 بررسی T-121',()=>{device.classList.remove('directory');openCard()},'full')
+ }else if(mode==='weeks'){
+  body+='هفته را انتخاب کنید.'
+  for(let w=1;w<=5;w++)add('هفته '+fa(w)+' · '+count(tasks.filter(filters[filter]).filter(t=>t.week===w)),()=>directory(filter,'',w),'full')
+ }else if(mode==='team'){
+  body+='👥 وضعیت تیم · '+fa(list.length)+' کار\n'+Object.entries(labels).map(([k,v])=>v+' · '+fa(list.filter(t=>t.status===k).length)).join('\n')+'\n🔴 دیرکرده · '+fa(list.filter(late).length)
+ }else{
+  body+='یک نفر را انتخاب کن تا کارهایش را ببینی.\n\nعدد کنار هر نام، شمار کارهای همین دسته است و 🔴 یعنی عقب‌افتاده.'
+  const owners=names.filter(n=>list.some(t=>t.people.includes(n)))
+  if(!owners.length)body+='\nکاری در این دسته نیست.'
+  owners.forEach((n,i)=>add(n+' '+count(list.filter(t=>t.people.includes(n))),()=>directory(filter,n,week),owners.length%2&&i===owners.length-1?'full':''))
+  add('📅 هفته به هفته',()=>directory(filter,'',week,'weeks'))
+  add('👥 وضعیت تیم',()=>directory(filter,'',week,'team'))
+  Object.keys(filters).slice(1).forEach(f=>add(f,()=>directory(f,'',week),'filter',filter===f))
+ }
+ if(person||mode)add('↩️ فهرست افراد',()=>directory(filter,'',week),'full')
+ if(week||filter!=='باز')add('🗂️ همه کارهای باز',()=>directory(),'full')
+ chat.textContent=body
+ back.before(box);wall.scrollTop=0
+}
 function showRole(i,j=1){
+ device.classList.remove('directory')
  if(i===1&&j===-1){openCard();return}
  device.classList.remove('reading')
 
@@ -883,10 +928,14 @@ function showRole(i,j=1){
 
  chat.textContent=row.slice(1).join('\n')+'\n۱۵:۵۴'
  document.querySelector('#back').onclick=()=>showRole(i)
+ if(i===1&&j===5)directory()
 }
 document.querySelector('#inspect').onclick=()=>{showRole(1);openCard();device.scrollIntoView({block:'center'})}
 showRole(1)
 if(location.hash==='#task-demo')openCard()
+function visitTasks(){showRole(1,5);device.scrollIntoView({block:'center'})}
+if(location.hash==='#all-tasks')window.addEventListener("load",visitTasks)
+document.querySelector('#all-tasks').onclick=visitTasks
 const modal=document.querySelector('#zoom'),large=modal.querySelector('img')
 document.querySelectorAll('main img').forEach(img=>{
  img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','بزرگنمایی '+img.alt)

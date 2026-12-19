@@ -27,3 +27,13 @@
 .device .taskButtons .action{width:100%;font-size:3.3cqw;padding:2.4cqw 0;border-radius:2cqw;background:#24242b50;text-shadow:0 1px 3px #3338}
 .device .wide{grid-column:1/-1}
 .device .action:hover,.device .action:focus-visible{background:#087765}
+.device.directory #cmd{display:block}
+.device.directory .wall{height:170cqw;line-height:1.55}
+.directory .taskButtons{grid-template-columns:repeat(6,1fr)}
+.directory .taskButtons button{grid-column:span 3}
+.directory .taskButtons button.filter{grid-column:span 2}
+.directory .taskButtons button[aria-pressed=true]{background:#087765}
+.directory .taskButtons button.full{grid-column:1/-1}
+.directory .taskButtons button{padding:1.9cqw 0;font-size:3.35cqw}
+.directory .bubble{line-height:1.6}
+.device.directory .taskButtons button{padding:2.9cqw 0}.device.directory .bubble{line-height:1.85}
