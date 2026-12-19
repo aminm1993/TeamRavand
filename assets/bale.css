@@ -18,3 +18,4 @@
 .bale .keyboard{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;padding:4cqw 2cqw;background:#fff;height:65cqw;overflow:hidden}
 .bale .keyboard>*{background:#ebedf2;color:#36445e;border-radius:2cqw;text-align:center;line-height:12.4cqw;font-size:3.4cqw;font-weight:bold}
 .bale .foot{background:#edf1f5;text-align:center;padding:2cqw;color:white;font-size:4cqw}
+.bale .keyboard.more{padding:0 2cqw;gap:1.8cqw;grid-auto-rows:11.5cqw}.bale .keyboard.more>*{font-size:3.2cqw;line-height:11.5cqw}
