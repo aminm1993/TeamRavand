@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="سامان‌یار؛ پنل کامل مدیریت پروژه، ربات بله برای گزارش و بررسی کار، نقش‌های تیم و راهنمای تصویری نصب و استفاده.">
+<meta property="og:title" content="سامان‌یار؛ مدیریت پروژه و ربات بله">
+<meta property="og:description" content="از تعریف کار تا گزارش و تایید مدیر، همه چیز در یک سامانه.">
+<meta property="og:image" content="assets/panel-demo.webp">
+<title>سامان‌یار | مدیریت پروژه برای Bale و Telegram</title>
+<style>
+@font-face{font-family:Vazir;src:url("assets/vazir-arabic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Vazir;src:url("assets/vazir-latin.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ink:#152b24;--muted:#65776f;--paper:#f5f8f6;--white:#fff;--green:#087f5b;--green-dark:#102d27;--mint:#dff5eb;--mint-2:#eef9f4;--gold:#f2b84b;--gold-soft:#fff5df;--line:#dce7e1;--shadow:0 18px 50px rgba(16,45,39,.09);--radius:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazir,Tahoma,"Segoe UI",sans-serif;font-size:16px;line-height:1.9}
+a{color:inherit}
+img{max-width:100%;display:block;height:auto}
+.container{width:min(1180px,calc(100% - 40px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(245,248,246,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:21px;white-space:nowrap}
+.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;line-height:1.4}
+.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:700}
+.nav a:hover{color:var(--green)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.button:hover{transform:translateY(-2px)}
+.button-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(8,127,91,.2)}
+.button-primary:hover{background:#06694b}
+.button-light{background:#fff;color:var(--green-dark);border-color:var(--line)}
+.button-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.button-small{min-height:40px;padding:7px 14px;font-size:13px}
+.hero{position:relative;overflow:hidden;background:var(--green-dark);color:#fff;padding:76px 0 84px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:560px;height:560px;background:rgba(53,201,154,.13);top:-260px;left:-160px}
+.hero:after{width:400px;height:400px;background:rgba(242,184,75,.08);bottom:-250px;right:-100px}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:13px;font-weight:800;margin-bottom:14px}
+.hero .eyebrow{color:#8ce4c2}
+.eyebrow:before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.35;letter-spacing:-1px;margin-bottom:20px;max-width:650px}
+h1 span{color:#8ce4c2}
+h2{font-size:clamp(27px,3.5vw,40px);line-height:1.45;letter-spacing:-.5px;margin-bottom:14px}
+h3{font-size:20px;line-height:1.5;margin-bottom:10px}
+.hero p{color:#c2d7ce;font-size:17px;max-width:590px;margin-bottom:26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;color:#b7d0c5;font-size:13px}
+.hero-points span{display:inline-flex;align-items:center;gap:7px}
+.hero-points span:before{content:"";width:7px;height:7px;border-radius:50%;background:#8ce4c2}
+.hero-visual{background:#fff;border-radius:20px;padding:10px;box-shadow:0 28px 70px rgba(0,0,0,.24);transform:rotate(-1deg)}
+.browser-bar{height:35px;display:flex;align-items:center;gap:6px;padding:0 8px;direction:ltr}
+.browser-bar i{display:block;width:8px;height:8px;border-radius:50%;background:#d5e0da}
+.browser-bar span{margin-left:12px;color:#87968f;font-size:10px}
+.hero-visual img{border-radius:13px;width:100%;aspect-ratio:16/10;object-fit:cover}
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:22px 0}
+.trust-item{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.trust-icon{width:36px;height:36px;border-radius:11px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+.trust-item b{display:block;color:var(--ink);font-size:14px}
+.section{padding:76px 0}
+.section-white{background:#fff}
+.section-head{max-width:760px;margin-bottom:34px}
+.section-head p{color:var(--muted);font-size:16px;margin-bottom:0}
+.section-head .eyebrow{margin-bottom:10px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 8px 24px rgba(16,45,39,.03)}
+.feature h3{font-size:18px}
+.feature p{color:var(--muted);font-size:14px;margin-bottom:0}
+.feature-icon{width:42px;height:42px;border-radius:13px;background:var(--mint);color:var(--green);display:grid;place-items:center;margin-bottom:17px;font-size:18px;font-weight:800}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff;margin:24px 0}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:right;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{background:var(--mint-2);color:var(--green-dark);font-weight:800}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:800}
+.steps{display:grid;gap:26px}
+.step{display:grid;grid-template-columns:.92fr 1.08fr;gap:30px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 8px 24px rgba(16,45,39,.03)}
+.step:nth-child(even){grid-template-columns:1.08fr .92fr}
+.step:nth-child(even) .step-copy{order:2}
+.step-copy{padding:8px 4px}
+.step-number{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--green-dark);color:#fff;font-size:14px;font-weight:800;margin-bottom:15px}
+.step-copy h3{font-size:23px;margin-bottom:10px}
+.step-copy>p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.mini-steps{margin:0;padding-right:20px;color:var(--ink);font-size:14px}
+.mini-steps li{margin:5px 0;padding-right:3px}
+.step-media{margin:0;min-width:0}
+.step-media img{width:100%;border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 30px rgba(16,45,39,.08)}
+.step-media figcaption{color:var(--muted);font-size:11px;text-align:center;margin-top:8px}
+.notice{border:1px solid #f0d79e;background:var(--gold-soft);color:#765314;border-radius:15px;padding:15px 18px;font-size:13px;margin:20px 0}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.role-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow:hidden}
+.role-card h3{margin-bottom:5px}
+.role-card .role-sub{color:var(--green);font-size:13px;font-weight:800;margin-bottom:16px}
+.phone-shot{width:min(220px,100%);margin:0 auto 18px;border-radius:18px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(16,45,39,.1)}
+.role-card h4{font-size:15px;margin:18px 0 8px}
+.role-card ol,.role-card ul{padding-right:19px;margin:0;color:var(--muted);font-size:13px}
+.role-card li{margin:5px 0}
+.menu-list{display:flex;flex-wrap:wrap;gap:6px;padding:0!important;list-style:none}
+.menu-list li{background:var(--mint-2);color:var(--green-dark);border-radius:8px;padding:4px 8px;margin:0!important;font-size:11px}
+.developer-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.code-card{background:var(--green-dark);color:#fff;border-radius:var(--radius);padding:26px}
+.code-card h3{color:#fff}
+.code-card p{color:#b7d0c5;font-size:14px}
+.flow{display:grid;gap:10px;margin-top:20px}
+.flow-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flow-box{background:#214b40;border:1px solid #31534a;border-radius:10px;padding:9px 12px;color:#d9eee5;font-size:12px;direction:ltr}
+.flow-line{width:25px;height:2px;background:#8ce4c2;position:relative}
+.flow-line:after{content:"";position:absolute;left:0;top:-4px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:7px solid #8ce4c2}
+.requirement-list{margin:0;padding-right:20px;color:var(--muted);font-size:14px}
+.requirement-list li{margin:8px 0}
+.install{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.install-img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+.install-list{counter-reset:install;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.install-list li{counter-increment:install;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-size:14px}
+.install-list li:before{content:counter(install,decimal-leading-zero);color:var(--green);font-weight:800;direction:ltr}
+.contact{background:var(--green-dark);color:#fff;padding:64px 0}
+.contact-grid{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.contact h2{margin-bottom:10px}
+.contact p{color:#b7d0c5;margin-bottom:0;max-width:650px}
+.sales-card{background:#fff;color:var(--ink);border-radius:18px;padding:22px;min-width:280px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.18)}
+.sales-card span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.sales-card a.phone{display:block;color:var(--green);font-size:25px;font-weight:800;text-decoration:none;direction:ltr;margin:4px 0 14px}
+.sales-card .button{width:100%}
+.footer{padding:25px 0;background:#0b211c;color:#9fb9ad;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer a{color:#d9eee5;text-decoration:none;direction:ltr}
+@media(max-width:1000px){.hero-grid,.developer-grid,.install{grid-template-columns:1fr}.hero-visual{max-width:760px;transform:none}.role-grid{grid-template-columns:1fr 1fr}.role-card:last-child{grid-column:1/-1}.step,.step:nth-child(even){grid-template-columns:1fr}.step:nth-child(even) .step-copy{order:0}.contact-grid{grid-template-columns:1fr}.sales-card{max-width:420px}}
+@media(max-width:700px){.container{width:min(100% - 28px,1180px)}.header-inner{padding:13px 0;align-items:flex-start;flex-direction:column;gap:10px}.nav{gap:12px}.nav a{font-size:12px}.hero{padding:52px 0 58px}.hero-grid{gap:34px}h1{font-size:36px}.hero p{font-size:15px}.trust-grid,.feature-grid,.role-grid{grid-template-columns:1fr}.role-card:last-child{grid-column:auto}.section{padding:54px 0}.step{padding:18px;gap:18px}.step-copy h3{font-size:20px}.contact{padding:48px 0}.sales-card{min-width:0;width:100%}.footer-inner{display:block}.footer-inner span{display:block;margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="سامان‌یار">
+      <span class="brand-mark">س</span>
+      <span>سامان‌یار<small>دستیار پروژه و تیم</small></span>
+    </a>
+    <nav class="nav" aria-label="فهرست صفحه">
+      <a href="#panel">پنل مدیریت</a>
+      <a href="#bale">ربات بله</a>
+      <a href="#reminders">یادآوری‌ها</a>
+      <a href="#developers">برای برنامه‌نویسان</a>
+      <a href="#install">راه‌اندازی</a>
+      <a class="button button-primary button-small" href="#contact">تماس با تیم فروش</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">سامان‌یار · مدیریت پروژه برای Bale و Telegram</div>
+        <h1>کار تیم را <span>روشن و به‌موقع</span> پیش ببرید.</h1>
+        <p>از تعریف پروژه و تقسیم کار تا گزارش عضو تیم در بله و تایید مدیر؛ سامان‌یار همه این مسیر را در یک پنل فارسی و یک ربات متصل به هم جمع کرده است.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contact">درخواست خرید و دموی رایگان</a>
+          <a class="button button-ghost" href="#panel">دیدن راهنمای تصویری</a>
+        </div>
+        <div class="hero-points">
+          <span>پنل مدیریت کامل</span>
+          <span>ربات بله</span>
+          <span>رابط فارسی و راست‌چین</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="browser-bar"><i></i><i></i><i></i><span>teamravand.ir</span></div>
+        <img src="assets/panel-demo.webp" alt="نمای نمونه پنل مدیریت سامان‌یار با داده فرضی" width="1600" height="1000">
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="ویژگی‌های اصلی">
+    <div class="container trust-grid">
+      <div class="trust-item"><span class="trust-icon">پ</span><div><b>یک پنل برای مدیر</b>کارها، گانت، گزارش و بررسی</div></div>
+      <div class="trust-item"><span class="trust-icon">ب</span><div><b>یک ربات برای اعضا</b>گزارش و فایل مستقیم در بله</div></div>
+      <div class="trust-item"><span class="trust-icon">د</span><div><b>داده یکپارچه</b>پنل و ربات از یک دیتابیس می‌خوانند</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="panel">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">پنل مدیریت، مرحله به مرحله</div>
+        <h2>همه چیز مدیر، در یک پنل</h2>
+        <p>این راهنما تمام بخش‌های پنل مدیریت را با تصویر و ترتیب استفاده توضیح می‌دهد. تصاویر داخلی با داده فرضی تهیه شده‌اند تا اطلاعات واقعی تیم در صفحه عمومی نشود.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">۱</div><h3>مدیریت چند پروژه</h3><p>ساخت پروژه، تعیین بازه زمانی، ردیف‌های کاری و نقطه‌های کنترل؛ سپس بایگانی پروژه تمام‌شده.</p></article>
+        <article class="feature"><div class="feature-icon">۲</div><h3>دید کامل برنامه</h3><p>گانت، تخته کشیدنی، تایم‌لاین هفتگی و فیلتر بر اساس نفر و ردیف کاری.</p></article>
+        <article class="feature"><div class="feature-icon">۳</div><h3>تصمیم بدون گم‌شدن کار</h3><p>بررسی تحویل‌ها، پیام‌های دیده‌نشده، درخواست تعویق و جلسه‌ها در یک جا.</p></article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>نقش ورود به پنل</th><th>دسترسی</th><th>کاربرد</th></tr></thead>
+          <tbody>
+            <tr><td>مدیر پنل</td><td>همه پنل و همه تغییرها</td><td>مدیریت پروژه، کارها، اعضا، بررسی و تنظیم ربات</td></tr>
+            <tr><td>فقط مشاهده</td><td>همه پنل بدون تغییر</td><td>دیدن وضعیت و گزارش‌ها برای ناظر</td></tr>
+            <tr><td>فقط داشبورد خودش</td><td>داشبورد شخصی</td><td>دیدن کارهای خود نفر پس از ورود</td></tr>
+            <tr><td>بدون ورود</td><td>فقط ربات بله</td><td>انجام و گزارش کار از طریق ربات</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <div class="step-copy"><span class="step-number">01</span><h3>ورود و انتخاب نقش</h3><p>ورود با نام کاربری و رمز انجام می‌شود. نقش هر نفر در بخش «تیم و ربات» تعیین می‌شود.</p><ol class="mini-steps"><li>صفحه ورود را باز کنید.</li><li>نام کاربری و رمز خود را وارد کنید.</li><li>بر اساس نقش، پنل مدیر یا داشبورد شخصی باز می‌شود.</li></ol></div>
+          <figure class="step-media"><img src="assets/login-live.webp" alt="صفحه ورود زنده سامان‌یار" width="1440" height="1000" loading="lazy"><figcaption>صفحه ورود زنده سامانه</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">02</span><h3>خلاصه پروژه</h3><p>اولین صفحه مدیر، وضعیت کلی پروژه را جلوی چشم می‌گذارد.</p><ol class="mini-steps"><li>شمار کارها و موارد منتظر بررسی را ببینید.</li><li>پیشرفت ردیف‌های کاری و کارهای این هفته را مرور کنید.</li><li>عقب‌افتاده‌ها و آخرین اتفاق‌ها را پیگیری کنید.</li></ol></div>
+          <figure class="step-media"><img src="assets/panel-demo.webp" alt="نمای نمونه خلاصه پروژه در پنل مدیر" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">03</span><h3>تعریف و تنظیم پروژه</h3><p>پروژه تازه بسازید یا پروژه موجود را ویرایش کنید.</p><ol class="mini-steps"><li>نام، تاریخ شروع و مدت پروژه را مشخص کنید.</li><li>ردیف‌های کاری و نقطه‌های کنترل را تعریف کنید.</li><li>پس از پایان، پروژه را بایگانی کنید تا یادآوری‌ها خاموش شود.</li></ol></div>
+          <figure class="step-media"><img src="assets/step-projects.webp" alt="نمای نمونه تنظیم پروژه" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">04</span><h3>مدیریت کارها</h3><p>هر کار کد، شرح، مسئول، مهلت، مراحل و وضعیت دارد.</p><ol class="mini-steps"><li>کار تازه بسازید و مسئولان را انتخاب کنید.</li><li>شرح فنی، مراحل و خروجی مورد انتظار را ثبت کنید.</li><li>کار را ویرایش، جابه‌جا یا حذف کنید و سابقه تغییرات را ببینید.</li><li>با فیلتر نفر، هفته و وضعیت یا جستجو کار مورد نظر را پیدا کنید.</li></ol></div>
+          <figure class="step-media"><img src="assets/step-tasks.webp" alt="نمای نمونه فهرست کارها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">05</span><h3>گانت، تخته و تایم‌لاین</h3><p>برنامه را از سه زاویه ببینید و وضعیت کار را جابه‌جا کنید.</p><ol class="mini-steps"><li>گانت را به صورت ردیف کاری یا کار به کار ببینید.</li><li>کارت‌ها را در تخته کارها بکشید و وضعیت را تغییر دهید.</li><li>تایم‌لاین هفتگی را با فیلتر مسئول و هفته جابه‌جا کنید.</li></ol></div>
+          <figure class="step-media"><img src="assets/step-gantt.webp" alt="نمای نمونه گانت و تخته کارها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">06</span><h3>گزارش‌ها و عملکرد تیم</h3><p>گزارش دوره‌ای را ثبت و عملکرد نفرات را مقایسه کنید.</p><ol class="mini-steps"><li>ساعت کار، وضعیت کلی، کارهای تمام‌شده و برنامه بعد را بنویسید.</li><li>مشکل یا نیاز را ثبت کنید تا پیگیری شود.</li><li>امتیاز، ساعت و گزارش‌های هر نفر را ببینید و خروجی اکسل بگیرید.</li></ol></div>
+          <figure class="step-media"><img src="assets/step-reports.webp" alt="نمای نمونه گزارش‌ها و عملکرد تیم" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">07</span><h3>بررسی و تایید کار</h3><p>کارهایی که عضو تیم از ربات تحویل داده را مدیر بررسی می‌کند.</p><ol class="mini-steps"><li>کار منتظر بررسی را باز کنید و گزارش و فایل‌ها را ببینید.</li><li>با نظر تایید کنید یا با نظر برگردانید.</li><li>درخواست تعویق مهلت و کارهای مشکل‌دار را از همین بخش پیگیری کنید.</li></ol></div>
+          <figure class="step-media"><img src="assets/step-review.webp" alt="نمای نمونه بخش بررسی کارها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">08</span><h3>پیام‌ها، جلسه‌ها و پیام گروهی</h3><p>هیچ پیام یا درخواستی بدون پیگیری نمی‌ماند.</p><ol class="mini-steps"><li>پیام‌های دیده‌نشده و بدون پاسخ را پیگیری کنید.</li><li>درخواست جلسه را تایید، رد یا کنسل کنید و یادآوری بفرستید.</li><li>پیام گروهی را برای همه، دیرکرده‌ها، گزارش‌نده‌ها یا افراد انتخابی بفرستید.</li></ol></div>
+          <figure class="step-media"><img src="assets/step-messages.webp" alt="نمای نمونه پیام‌ها و جلسه‌ها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">09</span><h3>تیم و تنظیم ربات بله</h3><p>اعضا را به ربات وصل کنید و پیام‌های خودکار را تنظیم کنید.</p><ol class="mini-steps"><li>نفر تازه اضافه کنید و شماره موبایل یا یوزرنیم بله را ثبت کنید.</li><li>دسترسی ورود، رمز و نقش هر نفر را تعیین کنید.</li><li>افراد معلق را به نام درست وصل کنید.</li><li>وب‌هوک، کرون، ساعت پیام صبح و روزهای گزارش را تنظیم کنید.</li></ol></div>
+          <figure class="step-media"><img src="assets/step-team.webp" alt="نمای نمونه تیم و تنظیم ربات" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">10</span><h3>گروه بله و گزارش خودکار</h3><p>خلاصه پروژه را روزانه یا هفتگی در گروه تیم بفرستید.</p><ol class="mini-steps"><li>ربات را به گروه اضافه و ادمین کنید و <span dir="ltr">/setgroup</span> را در گروه بفرستید.</li><li>تناوب، روز و ساعت گزارش را انتخاب کنید.</li><li>پیش‌نمایش را ببینید و گزارش را دستی یا خودکار بفرستید.</li></ol></div>
+          <figure class="step-media"><img src="assets/step-group.webp" alt="نمای نمونه گزارش گروه بله" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+
+        <article class="step">
+          <div class="step-copy"><span class="step-number">11</span><h3>پشتیبان و امنیت</h3><p>داده‌ها را نگه دارید و دسترسی‌ها را امن کنید.</p><ol class="mini-steps"><li>فایل JSON و خروجی CSV کارها و گزارش‌ها بگیرید.</li><li>در صورت نیاز، وضعیت ابزار آفلاین قبلی را وارد کنید.</li><li>رمز و توکن را فقط در فایل خصوصی config نگه دارید و بکاپ منظم دیتابیس داشته باشید.</li></ol></div>
+          <figure class="step-media"><img src="assets/step-backup.webp" alt="نمای نمونه پشتیبان و امنیت" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="bale">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">ربات بله، نقش به نقش</div>
+        <h2>منوی هر نقش در بله، با تصویر و مرحله</h2>
+        <p>مدیر برای تصمیم‌گیری، عضو تیم برای ثبت کار و ناظر برای مشاهده وضعیت؛ هر نقش منوی مخصوص خود را در ربات بله دارد.</p>
+      </div>
+      <div class="notice">تصاویر گوشی نمای نمونه Bale با داده فرضی هستند و اسکرین‌شات واقعی گوشی نیستند. نسخه پیاده‌سازی‌شده فعلی فقط با بله کار می‌کند؛ برای تلگرام باید اتصال جداگانه پیاده‌سازی شود.</div>
+      <div class="role-grid">
+        <article class="role-card">
+          <h3>مدیر پروژه</h3><div class="role-sub">تصمیم، بررسی و گزارش‌گیری</div>
+          <img class="phone-shot" src="assets/bale-manager-phone.webp" alt="نمای نمونه منوی مدیر پروژه در ربات بله" width="500" height="1130" loading="lazy">
+          <h4>مرحله استفاده</h4>
+          <ol><li>ربات را باز و <span dir="ltr">/start</span> بزنید.</li><li>منتظر بررسی را انتخاب و کار را تایید یا برگردانید.</li><li>پیام‌ها، تعویق، جلسه‌ها و گزارش تیم را پیگیری کنید.</li></ol>
+          <h4>منوهای مدیر</h4>
+          <ul class="menu-list"><li>منتظر بررسی</li><li>پیام‌های تیم</li><li>درخواست‌های تعویق</li><li>جلسه‌های آنلاین</li><li>کارهای همه</li><li>پیام‌رسان</li><li>تعاملات تیم</li><li>کارهای من</li><li>این هفته</li><li>گزارش کار</li><li>جستجو</li><li>پرونده من</li><li>نظرسنجی تیم</li></ul>
+        </article>
+        <article class="role-card">
+          <h3>عضو تیم</h3><div class="role-sub">کار، گزارش و تحویل</div>
+          <img class="phone-shot" src="assets/bale-member-phone.webp" alt="نمای نمونه منوی عضو تیم در ربات بله" width="500" height="1130" loading="lazy">
+          <h4>مرحله استفاده</h4>
+          <ol><li>با شماره موبایل یا یوزرنیم بله به ربات وصل شوید.</li><li>کار را شروع کنید، فایل یا گزارش بفرستید.</li><li>کار را برای بررسی تحویل دهید و یادآوری بخواهید.</li></ol>
+          <h4>منوهای عضو</h4>
+          <ul class="menu-list"><li>کارهای من</li><li>این هفته</li><li>گزارش کار</li><li>جستجو</li><li>پرونده من</li><li>تحویل بین نفرات</li><li>درخواست جلسه</li><li>برد پروژه</li><li>خروجی تسک‌ها</li><li>راهنما</li></ul>
+        </article>
+        <article class="role-card">
+          <h3>ناظر پروژه</h3><div class="role-sub">مشاهده بدون تغییر</div>
+          <img class="phone-shot" src="assets/bale-observer-phone.webp" alt="نمای نمونه منوی ناظر پروژه در ربات بله" width="500" height="1130" loading="lazy">
+          <h4>مرحله استفاده</h4>
+          <ol><li>ربات را باز کنید و نقش مشاهده را انتخاب کنید.</li><li>پیشرفت، وضعیت نفرات و گزارش‌ها را ببینید.</li><li>عنوان و وضعیت کارها را ببینید، اما جزئیات داخل کار در دسترس نیست.</li></ol>
+          <h4>منوهای ناظر</h4>
+          <ul class="menu-list"><li>پیشرفت پروژه</li><li>چه کسی عقب است</li><li>گزارش‌های تیم</li><li>کارهای عقب‌افتاده</li><li>پرونده من</li><li>برد پروژه</li><li>راهنما</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reminders">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">یادآوری‌های خودکار</div>
+        <h2>هیچ مهلت و گزارشی از قلم نمی‌افتد</h2>
+        <p>این موارد در کد فعلی ربات Bale وجود دارد و ساعت و روزهای آن از پنل «تیم و ربات» قابل تنظیم است.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>یادآوری یا اطلاع‌رسانی</th><th>زمان</th><th>گیرنده</th></tr></thead>
+          <tbody>
+            <tr><td>یادآوری دلخواه زیر هر کار</td><td>۳ ساعت دیگر، امشب، فردا صبح، ۳ روز دیگر یا روز مهلت</td><td>عضو مسئول کار</td></tr>
+            <tr><td>پیام صبح شخصی</td><td>ساعت قابل تنظیم، پیش‌فرض ۰۸:۳۰</td><td>کارهای نزدیک شروع، مهلت امروز و فردا و دیرکردها</td></tr>
+            <tr><td>خلاصه صبح مدیر</td><td>ساعت قابل تنظیم</td><td>کارهای منتظر بررسی، تازه دیرشده، مسدود و پیام‌های در انتظار پاسخ</td></tr>
+            <tr><td>یادآوری گزارش دوره‌ای</td><td>روزهای گزارش، پیش‌فرض یکشنبه و چهارشنبه</td><td>کسی که گزارش نداده است</td></tr>
+            <tr><td>یادآوری رفتار کار</td><td>۳ روز بی‌فعالی، باز نشدن جزئیات تا مهلت، نرفتن وضعیت به «در حال انجام» یا ۲ روز دیرکرد</td><td>عضو مسئول</td></tr>
+            <tr><td>یادآوری گزارش ازدست‌رفته</td><td>وقتی چند نوبت گزارش ثبت نشده باشد</td><td>عضو مسئول</td></tr>
+            <tr><td>یادآوری جلسه آنلاین</td><td>یک ساعت قبل از جلسه</td><td>هر دو طرف جلسه</td></tr>
+            <tr><td>یادآوری جلسه ثبت‌شده در پروژه</td><td>تا ۲ روز قبل از نقطه «جلسه» در برنامه</td><td>عضو مسئول</td></tr>
+            <tr><td>اطلاع‌رسانی لحظه‌ای</td><td>همزمان با تحویل کار، مانع، پیام، گزارش، تایید یا برگشت کار</td><td>مدیر و اعضای مربوط</td></tr>
+            <tr><td>گزارش گروه یا کانال</td><td>روزانه یا هفتگی با ساعت قابل تنظیم</td><td>گروه بله یا کانال</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice">یادآوری‌های شخصی و یادآوری جلسه حتی در روزهای بدون پیام خودکار هم ارسال می‌شوند. برای ارسال خودکار، کرون هاست باید فعال باشد.</div>
+    </div>
+  </section>
+
+  <section class="section" id="developers">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">برای برنامه‌نویسان و مستندسازی</div>
+        <h2>نقشه نقش‌ها و جریان داده</h2>
+        <p>این جدول می‌تواند مبنای پیاده‌سازی، تست دسترسی و مستند فنی قرار بگیرد.</p>
+      </div>
+      <div class="developer-grid">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>نقش</th><th>پنل</th><th>بله</th><th>داده قابل دیدن</th></tr></thead>
+            <tbody>
+              <tr><td>مدیر</td><td>کامل</td><td>بررسی و مدیریت تیم</td><td>همه پروژه‌ها و جزئیات کار</td></tr>
+              <tr><td>عضو تیم</td><td>داشبورد شخصی یا بدون ورود</td><td>کارهای من و گزارش</td><td>کارهای خودش</td></tr>
+              <tr><td>ناظر</td><td>فقط مشاهده</td><td>پیشرفت و گزارش تیم</td><td>عنوان و وضعیت، بدون جزئیات کار</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-card">
+          <h3>جریان اتصال</h3>
+          <p>پنل و ربات از یک دیتابیس مشترک می‌خوانند و وب‌هوک بله پیام را به سامانه می‌رساند.</p>
+          <div class="flow">
+            <div class="flow-row"><span class="flow-box">Bale</span><span class="flow-line"></span><span class="flow-box">Webhook</span><span class="flow-line"></span><span class="flow-box">bot.php</span></div>
+            <div class="flow-row"><span class="flow-box">MySQL / MariaDB</span><span class="flow-line"></span><span class="flow-box">Admin Panel</span></div>
+          </div>
+          <ul class="requirement-list" style="color:#b7d0c5;margin-top:22px"><li>PHP 7.4 یا بالاتر با pdo_mysql، curl و mbstring</li><li>HTTPS معتبر برای وب‌هوک بله</li><li>Cron job برای یادآوری و گزارش خودکار</li><li>نگه‌داری config.php و توکن‌ها خارج از مخزن عمومی</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="install">
+    <div class="container install">
+      <div>
+        <div class="eyebrow">راه‌اندازی روی هاست</div>
+        <h2>در پنج مرحله آماده استفاده</h2>
+        <p style="color:var(--muted)">نصب با راهنمای گام‌به‌گام انجام می‌شود و تنظیمات ربات از همان پنل کنترل می‌شود.</p>
+        <ol class="install-list">
+          <li>ربات را در بله بسازید و توکن را بردارید.</li>
+          <li>دیتابیس MySQL یا MariaDB بسازید.</li>
+          <li>فایل‌های سامانه را روی هاست با HTTPS قرار دهید.</li>
+          <li>تنظیمات config و اتصال وب‌هوک را انجام دهید.</li>
+          <li>کرون را فعال و اعضا را از پنل به ربات وصل کنید.</li>
+        </ol>
+        <div class="hero-actions" style="margin-top:24px"><a class="button button-primary" href="#contact">دریافت راهنمای نصب و دمو</a></div>
+      </div>
+      <img class="install-img" src="assets/step-team.webp" alt="نمای نمونه تنظیم تیم و ربات" width="1600" height="1000" loading="lazy">
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <div class="eyebrow" style="color:#8ce4c2">تیم فروش سامان‌یار</div>
+        <h2>برای خرید، دمو و استقرار آماده‌اید؟</h2>
+        <p>با تیم فروش صحبت کنید تا نیاز تیم شما بررسی شود، دموی سامانه نمایش داده شود و قیمت و برنامه استقرار مشخص گردد.</p>
+      </div>
+      <div class="sales-card">
+        <span>شماره تیم فروش</span>
+        <a class="phone" href="tel:+989309939247" dir="ltr">0930 993 9247</a>
+        <a class="button button-primary" href="https://wa.me/989309939247" target="_blank" rel="noopener">گفتگو در واتس‌اپ</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner"><span>سامان‌یار · پنل مدیریت پروژه و ربات بله</span><span>تصاویر داخلی با داده فرضی تهیه شده‌اند.</span><a href="tel:+989309939247">09309939247</a></div>
+</footer>
+</body>
+</html>
