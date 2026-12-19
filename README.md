@@ -7,6 +7,8 @@ Persian RTL project management software with a Bale bot, Kanban boards, Gantt ch
 - [دیدن صفحه معرفی و فروش](https://aminm1993.github.io/TeamRavand/)
 - [دموی تعاملی ربات بله](https://aminm1993.github.io/TeamRavand/#demo) · [گالری مدیر، عضو و ناظر](https://aminm1993.github.io/TeamRavand/#bot-gallery)
 
+تیم روند با خرید یک‌باره و نصب اختصاصی روی سرور مشتری عرضه می‌شود.
+
 ### امکانات
 
 - مدیریت چند پروژه، کارها، مسئولان و مهلت‌ها
