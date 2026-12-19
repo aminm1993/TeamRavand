@@ -6,7 +6,7 @@
 <meta name="description" content="سامان‌یار؛ پنل کامل مدیریت پروژه، ربات بله برای گزارش و بررسی کار، نقش‌های تیم و راهنمای تصویری نصب و استفاده.">
 <meta property="og:title" content="سامان‌یار؛ مدیریت پروژه و ربات بله">
 <meta property="og:description" content="از تعریف کار تا گزارش و تایید مدیر، همه چیز در یک سامانه.">
-<meta property="og:image" content="assets/panel-demo.webp">
+<meta property="og:image" content="assets/panel-view-overview.webp">
 <title>سامان‌یار | مدیریت پروژه برای Bale و Telegram</title>
 <style>
 @font-face{font-family:Vazir;src:url("assets/vazir-arabic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF}
@@ -128,6 +128,24 @@ td:first-child{font-weight:800}
 .footer{padding:25px 0;background:#0b211c;color:#9fb9ad;font-size:12px}
 .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .footer a{color:#d9eee5;text-decoration:none;direction:ltr}
+
+.gallery-intro{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0 30px}
+.gallery-intro .notice{margin:0}
+.gallery-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 16px}
+.gallery-title h3{margin:0;font-size:22px}
+.gallery-title span{color:var(--muted);font-size:12px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gallery-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(16,45,39,.05)}
+.gallery-card img{display:block;width:100%;height:auto;background:#eef5f1}
+.gallery-card-body{padding:13px 15px 15px}
+.gallery-card h4{font-size:15px;margin:0 0 5px}
+.gallery-card p{font-size:12px;color:var(--muted);margin:0;line-height:1.8}
+.bot-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bot-grid .gallery-card img{aspect-ratio:500/1130;object-fit:cover}
+.gallery-role{margin-top:30px}
+.gallery-role>h4{font-size:19px;margin:0 0 14px;color:var(--green-dark)}
+@media(max-width:1000px){.gallery-intro{grid-template-columns:1fr}.bot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.gallery-grid,.bot-grid{grid-template-columns:1fr}.gallery-title{display:block}.gallery-title span{display:block;margin-top:7px}}
 @media(max-width:1000px){.hero-grid,.developer-grid,.install{grid-template-columns:1fr}.hero-visual{max-width:760px;transform:none}.role-grid{grid-template-columns:1fr 1fr}.role-card:last-child{grid-column:1/-1}.step,.step:nth-child(even){grid-template-columns:1fr}.step:nth-child(even) .step-copy{order:0}.contact-grid{grid-template-columns:1fr}.sales-card{max-width:420px}}
 @media(max-width:700px){.container{width:min(100% - 28px,1180px)}.header-inner{padding:13px 0;align-items:flex-start;flex-direction:column;gap:10px}.nav{gap:12px}.nav a{font-size:12px}.hero{padding:52px 0 58px}.hero-grid{gap:34px}h1{font-size:36px}.hero p{font-size:15px}.trust-grid,.feature-grid,.role-grid{grid-template-columns:1fr}.role-card:last-child{grid-column:auto}.section{padding:54px 0}.step{padding:18px;gap:18px}.step-copy h3{font-size:20px}.contact{padding:48px 0}.sales-card{min-width:0;width:100%}.footer-inner{display:block}.footer-inner span{display:block;margin-bottom:8px}}
 </style>
@@ -142,6 +160,7 @@ td:first-child{font-weight:800}
     <nav class="nav" aria-label="فهرست صفحه">
       <a href="#panel">پنل مدیریت</a>
       <a href="#bale">ربات بله</a>
+      <a href="#screens">همه اسکرین‌ها</a>
       <a href="#reminders">یادآوری‌ها</a>
       <a href="#developers">برای برنامه‌نویسان</a>
       <a href="#install">راه‌اندازی</a>
@@ -168,7 +187,7 @@ td:first-child{font-weight:800}
       </div>
       <div class="hero-visual">
         <div class="browser-bar"><i></i><i></i><i></i><span>teamravand.ir</span></div>
-        <img src="assets/panel-demo.webp" alt="نمای نمونه پنل مدیریت سامان‌یار با داده فرضی" width="1600" height="1000">
+        <img src="assets/panel-view-overview.webp" alt="نمای نمونه پنل مدیریت سامان‌یار با داده فرضی" width="1600" height="1000">
       </div>
     </div>
   </section>
@@ -215,52 +234,52 @@ td:first-child{font-weight:800}
 
         <article class="step">
           <div class="step-copy"><span class="step-number">02</span><h3>خلاصه پروژه</h3><p>اولین صفحه مدیر، وضعیت کلی پروژه را جلوی چشم می‌گذارد.</p><ol class="mini-steps"><li>شمار کارها و موارد منتظر بررسی را ببینید.</li><li>پیشرفت ردیف‌های کاری و کارهای این هفته را مرور کنید.</li><li>عقب‌افتاده‌ها و آخرین اتفاق‌ها را پیگیری کنید.</li></ol></div>
-          <figure class="step-media"><img src="assets/panel-demo.webp" alt="نمای نمونه خلاصه پروژه در پنل مدیر" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-overview.webp" alt="نمای نمونه خلاصه پروژه در پنل مدیر" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
 
         <article class="step">
           <div class="step-copy"><span class="step-number">03</span><h3>تعریف و تنظیم پروژه</h3><p>پروژه تازه بسازید یا پروژه موجود را ویرایش کنید.</p><ol class="mini-steps"><li>نام، تاریخ شروع و مدت پروژه را مشخص کنید.</li><li>ردیف‌های کاری و نقطه‌های کنترل را تعریف کنید.</li><li>پس از پایان، پروژه را بایگانی کنید تا یادآوری‌ها خاموش شود.</li></ol></div>
-          <figure class="step-media"><img src="assets/step-projects.webp" alt="نمای نمونه تنظیم پروژه" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-overview.webp" alt="نمای نمونه تنظیم پروژه" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
 
         <article class="step">
           <div class="step-copy"><span class="step-number">04</span><h3>مدیریت کارها</h3><p>هر کار کد، شرح، مسئول، مهلت، مراحل و وضعیت دارد.</p><ol class="mini-steps"><li>کار تازه بسازید و مسئولان را انتخاب کنید.</li><li>شرح فنی، مراحل و خروجی مورد انتظار را ثبت کنید.</li><li>کار را ویرایش، جابه‌جا یا حذف کنید و سابقه تغییرات را ببینید.</li><li>با فیلتر نفر، هفته و وضعیت یا جستجو کار مورد نظر را پیدا کنید.</li></ol></div>
-          <figure class="step-media"><img src="assets/step-tasks.webp" alt="نمای نمونه فهرست کارها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-tasks.webp" alt="نمای نمونه فهرست کارها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
 
         <article class="step">
           <div class="step-copy"><span class="step-number">05</span><h3>گانت، تخته و تایم‌لاین</h3><p>برنامه را از سه زاویه ببینید و وضعیت کار را جابه‌جا کنید.</p><ol class="mini-steps"><li>گانت را به صورت ردیف کاری یا کار به کار ببینید.</li><li>کارت‌ها را در تخته کارها بکشید و وضعیت را تغییر دهید.</li><li>تایم‌لاین هفتگی را با فیلتر مسئول و هفته جابه‌جا کنید.</li></ol></div>
-          <figure class="step-media"><img src="assets/step-gantt.webp" alt="نمای نمونه گانت و تخته کارها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-gantt.webp" alt="نمای نمونه گانت و تخته کارها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
 
         <article class="step">
           <div class="step-copy"><span class="step-number">06</span><h3>گزارش‌ها و عملکرد تیم</h3><p>گزارش دوره‌ای را ثبت و عملکرد نفرات را مقایسه کنید.</p><ol class="mini-steps"><li>ساعت کار، وضعیت کلی، کارهای تمام‌شده و برنامه بعد را بنویسید.</li><li>مشکل یا نیاز را ثبت کنید تا پیگیری شود.</li><li>امتیاز، ساعت و گزارش‌های هر نفر را ببینید و خروجی اکسل بگیرید.</li></ol></div>
-          <figure class="step-media"><img src="assets/step-reports.webp" alt="نمای نمونه گزارش‌ها و عملکرد تیم" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-reports.webp" alt="نمای نمونه گزارش‌ها و عملکرد تیم" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
 
         <article class="step">
           <div class="step-copy"><span class="step-number">07</span><h3>بررسی و تایید کار</h3><p>کارهایی که عضو تیم از ربات تحویل داده را مدیر بررسی می‌کند.</p><ol class="mini-steps"><li>کار منتظر بررسی را باز کنید و گزارش و فایل‌ها را ببینید.</li><li>با نظر تایید کنید یا با نظر برگردانید.</li><li>درخواست تعویق مهلت و کارهای مشکل‌دار را از همین بخش پیگیری کنید.</li></ol></div>
-          <figure class="step-media"><img src="assets/step-review.webp" alt="نمای نمونه بخش بررسی کارها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-review.webp" alt="نمای نمونه بخش بررسی کارها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
 
         <article class="step">
           <div class="step-copy"><span class="step-number">08</span><h3>پیام‌ها، جلسه‌ها و پیام گروهی</h3><p>هیچ پیام یا درخواستی بدون پیگیری نمی‌ماند.</p><ol class="mini-steps"><li>پیام‌های دیده‌نشده و بدون پاسخ را پیگیری کنید.</li><li>درخواست جلسه را تایید، رد یا کنسل کنید و یادآوری بفرستید.</li><li>پیام گروهی را برای همه، دیرکرده‌ها، گزارش‌نده‌ها یا افراد انتخابی بفرستید.</li></ol></div>
-          <figure class="step-media"><img src="assets/step-messages.webp" alt="نمای نمونه پیام‌ها و جلسه‌ها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-messages.webp" alt="نمای نمونه پیام‌ها و جلسه‌ها" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
 
         <article class="step">
           <div class="step-copy"><span class="step-number">09</span><h3>تیم و تنظیم ربات بله</h3><p>اعضا را به ربات وصل کنید و پیام‌های خودکار را تنظیم کنید.</p><ol class="mini-steps"><li>نفر تازه اضافه کنید و شماره موبایل یا یوزرنیم بله را ثبت کنید.</li><li>دسترسی ورود، رمز و نقش هر نفر را تعیین کنید.</li><li>افراد معلق را به نام درست وصل کنید.</li><li>وب‌هوک، کرون، ساعت پیام صبح و روزهای گزارش را تنظیم کنید.</li></ol></div>
-          <figure class="step-media"><img src="assets/step-team.webp" alt="نمای نمونه تیم و تنظیم ربات" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-team.webp" alt="نمای نمونه تیم و تنظیم ربات" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
 
         <article class="step">
           <div class="step-copy"><span class="step-number">10</span><h3>گروه بله و گزارش خودکار</h3><p>خلاصه پروژه را روزانه یا هفتگی در گروه تیم بفرستید.</p><ol class="mini-steps"><li>ربات را به گروه اضافه و ادمین کنید و <span dir="ltr">/setgroup</span> را در گروه بفرستید.</li><li>تناوب، روز و ساعت گزارش را انتخاب کنید.</li><li>پیش‌نمایش را ببینید و گزارش را دستی یا خودکار بفرستید.</li></ol></div>
-          <figure class="step-media"><img src="assets/step-group.webp" alt="نمای نمونه گزارش گروه بله" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-group.webp" alt="نمای نمونه گزارش گروه بله" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
 
         <article class="step">
           <div class="step-copy"><span class="step-number">11</span><h3>پشتیبان و امنیت</h3><p>داده‌ها را نگه دارید و دسترسی‌ها را امن کنید.</p><ol class="mini-steps"><li>فایل JSON و خروجی CSV کارها و گزارش‌ها بگیرید.</li><li>در صورت نیاز، وضعیت ابزار آفلاین قبلی را وارد کنید.</li><li>رمز و توکن را فقط در فایل خصوصی config نگه دارید و بکاپ منظم دیتابیس داشته باشید.</li></ol></div>
-          <figure class="step-media"><img src="assets/step-backup.webp" alt="نمای نمونه پشتیبان و امنیت" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
+          <figure class="step-media"><img src="assets/panel-view-backup.webp" alt="نمای نمونه پشتیبان و امنیت" width="1600" height="1000" loading="lazy"><figcaption>نمای نمونه با داده فرضی</figcaption></figure>
         </article>
       </div>
     </div>
@@ -277,7 +296,7 @@ td:first-child{font-weight:800}
       <div class="role-grid">
         <article class="role-card">
           <h3>مدیر پروژه</h3><div class="role-sub">تصمیم، بررسی و گزارش‌گیری</div>
-          <img class="phone-shot" src="assets/bale-manager-phone.webp" alt="نمای نمونه منوی مدیر پروژه در ربات بله" width="500" height="1130" loading="lazy">
+          <img class="phone-shot" src="assets/bot-manager-main.webp" alt="نمای نمونه منوی مدیر پروژه در ربات بله" width="500" height="1130" loading="lazy">
           <h4>مرحله استفاده</h4>
           <ol><li>ربات را باز و <span dir="ltr">/start</span> بزنید.</li><li>منتظر بررسی را انتخاب و کار را تایید یا برگردانید.</li><li>پیام‌ها، تعویق، جلسه‌ها و گزارش تیم را پیگیری کنید.</li></ol>
           <h4>منوهای مدیر</h4>
@@ -285,7 +304,7 @@ td:first-child{font-weight:800}
         </article>
         <article class="role-card">
           <h3>عضو تیم</h3><div class="role-sub">کار، گزارش و تحویل</div>
-          <img class="phone-shot" src="assets/bale-member-phone.webp" alt="نمای نمونه منوی عضو تیم در ربات بله" width="500" height="1130" loading="lazy">
+          <img class="phone-shot" src="assets/bot-member-main.webp" alt="نمای نمونه منوی عضو تیم در ربات بله" width="500" height="1130" loading="lazy">
           <h4>مرحله استفاده</h4>
           <ol><li>با شماره موبایل یا یوزرنیم بله به ربات وصل شوید.</li><li>کار را شروع کنید، فایل یا گزارش بفرستید.</li><li>کار را برای بررسی تحویل دهید و یادآوری بخواهید.</li></ol>
           <h4>منوهای عضو</h4>
@@ -293,13 +312,274 @@ td:first-child{font-weight:800}
         </article>
         <article class="role-card">
           <h3>ناظر پروژه</h3><div class="role-sub">مشاهده بدون تغییر</div>
-          <img class="phone-shot" src="assets/bale-observer-phone.webp" alt="نمای نمونه منوی ناظر پروژه در ربات بله" width="500" height="1130" loading="lazy">
+          <img class="phone-shot" src="assets/bot-observer-main.webp" alt="نمای نمونه منوی ناظر پروژه در ربات بله" width="500" height="1130" loading="lazy">
           <h4>مرحله استفاده</h4>
           <ol><li>ربات را باز کنید و نقش مشاهده را انتخاب کنید.</li><li>پیشرفت، وضعیت نفرات و گزارش‌ها را ببینید.</li><li>عنوان و وضعیت کارها را ببینید، اما جزئیات داخل کار در دسترس نیست.</li></ol>
           <h4>منوهای ناظر</h4>
           <ul class="menu-list"><li>پیشرفت پروژه</li><li>چه کسی عقب است</li><li>گزارش‌های تیم</li><li>کارهای عقب‌افتاده</li><li>پرونده من</li><li>برد پروژه</li><li>راهنما</li></ul>
         </article>
       </div>
+    </div>
+  </section>
+
+
+  <section class="section section-white" id="screens">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">راهنمای تصویری کامل</div>
+        <h2>هر منو را جدا ببینید</h2>
+        <p>۱۶ نمای پنل مدیریت و ۴۳ نمای ربات؛ از ورود تا گزارش، بررسی، جلسه و تنظیمات خودکار.</p>
+      </div>
+      <div class="gallery-intro">
+        <div class="notice">تصویرهای پنل از ساختار همین پنل و با داده نمونه پروژه ساخته شده‌اند. هیچ شماره موبایل، رمز یا توکنی در تصویرها نیست.</div>
+        <div class="notice">تصویرهای ربات ماک‌آپ واقعی‌نما با داده فرضی و برچسب «نمای نمونه Bale» هستند؛ اسکرین‌شات واقعی گوشی نیستند. Telegram به اتصال جداگانه نیاز دارد.</div>
+      </div>
+      <div class="gallery-title"><h3>پنل مدیریت · ۱۶ نما</h3><span>هر کارت یک منوی مستقل است</span></div>
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <img src="assets/panel-view-overview.webp" alt="خلاصه و داشبورد مدیر در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>خلاصه و داشبورد مدیر</h4><p>شمار کارها، عقب‌افتاده‌ها و آخرین رویدادها در یک نگاه.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-teamboard.webp" alt="تخته تیم و ردیف‌های کاری در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>تخته تیم و ردیف‌های کاری</h4><p>ردیف‌ها، مسئولان و وضعیت اجرای پروژه.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-board.webp" alt="تخته کارها در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>تخته کارها</h4><p>جابه‌جایی کارت‌ها و تغییر وضعیت کارها.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-contract.webp" alt="قرارداد و تعریف پروژه در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>قرارداد و تعریف پروژه</h4><p>اطلاعات پروژه، بازه زمانی و شرایط همکاری.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-gantt.webp" alt="گانت پروژه در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>گانت پروژه</h4><p>برنامه زمانی و وابستگی کارها به صورت تصویری.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-weekly-timeline.webp" alt="تایم‌لاین هفتگی در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>تایم‌لاین هفتگی</h4><p>کارها و مسئولان در هفته‌های مختلف پروژه.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-tasks.webp" alt="فهرست و جزئیات کارها در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>فهرست و جزئیات کارها</h4><p>جستجو، فیلتر، مسئول، مهلت و مراحل هر کار.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-people.webp" alt="اعضا و دسترسی‌ها در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>اعضا و دسترسی‌ها</h4><p>نقش، وضعیت ورود و دسترسی هر عضو تیم.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-reports.webp" alt="گزارش‌ها و عملکرد در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>گزارش‌ها و عملکرد</h4><p>گزارش دوره‌ای، ساعت کار و عملکرد نفرات.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-review.webp" alt="بررسی و تایید کار در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>بررسی و تایید کار</h4><p>بررسی گزارش عضو، تایید یا برگشت کار.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-messages.webp" alt="پیام‌ها و پاسخ‌ها در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>پیام‌ها و پاسخ‌ها</h4><p>پیام‌های دیده‌نشده و درخواست‌های در انتظار پاسخ.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-meetings.webp" alt="جلسه‌ها در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>جلسه‌ها</h4><p>درخواست، تایید و یادآوری جلسه آنلاین.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-broadcast.webp" alt="پیام گروهی در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>پیام گروهی</h4><p>ارسال پیام هدفمند برای افراد یا گروه‌های خاص.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-group.webp" alt="گروه و کانال بله در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>گروه و کانال بله</h4><p>اتصال گروه و تنظیم گزارش خودکار پروژه.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-team.webp" alt="تیم و تنظیم ربات در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>تیم و تنظیم ربات</h4><p>اتصال اعضا، وب‌هوک، کرون و تنظیم پیام‌های خودکار.</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/panel-view-backup.webp" alt="پشتیبان و امنیت در پنل مدیریت سامان‌یار" width="1600" height="1000" loading="lazy">
+          <div class="gallery-card-body"><h4>پشتیبان و امنیت</h4><p>خروجی JSON و CSV و نکات نگه‌داری امن داده.</p></div>
+        </article>
+      </div>
+      <div class="gallery-title"><h3>ربات بله · ۴۳ نما</h3><span>منوی اصلی و هر زیرمنوی نقش‌ها</span></div>
+      <div class="gallery-role"><h4>مدیر پروژه · 22 نما</h4><div class="gallery-grid bot-grid">
+        <article class="gallery-card">
+          <img src="assets/bot-manager-main.webp" alt="منوی اصلی — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>منوی اصلی</h4><p>منوی اصلی مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-01-review.webp" alt="منتظر بررسی — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>منتظر بررسی</h4><p>منتظر بررسی — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-02-messages.webp" alt="پیام‌های تیم — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>پیام‌های تیم</h4><p>پیام‌های تیم — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-03-extensions.webp" alt="درخواست‌های تعویق — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>درخواست‌های تعویق</h4><p>درخواست‌های تعویق — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-04-meetings.webp" alt="جلسه‌های آنلاین — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>جلسه‌های آنلاین</h4><p>جلسه‌های آنلاین — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-05-all-tasks.webp" alt="کارهای همه — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>کارهای همه</h4><p>کارهای همه — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-06-broadcast.webp" alt="پیام‌رسان — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>پیام‌رسان</h4><p>پیام‌رسان — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-07-interactions.webp" alt="تعاملات تیم — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>تعاملات تیم</h4><p>تعاملات تیم — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-08-my-tasks.webp" alt="کارهای من — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>کارهای من</h4><p>کارهای من — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-09-week.webp" alt="این هفته — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>این هفته</h4><p>این هفته — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-10-report.webp" alt="گزارش کار — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>گزارش کار</h4><p>گزارش کار — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-11-search.webp" alt="جستجو — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>جستجو</h4><p>جستجو — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-12-profile.webp" alt="پرونده من — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>پرونده من</h4><p>پرونده من — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-13-help.webp" alt="راهنما — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>راهنما</h4><p>راهنما — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-14-handoff.webp" alt="تحویل بین نفرات — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>تحویل بین نفرات</h4><p>تحویل بین نفرات — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-15-request-meeting.webp" alt="درخواست جلسه آنلاین — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>درخواست جلسه آنلاین</h4><p>درخواست جلسه آنلاین — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-16-board.webp" alt="برد پروژه — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>برد پروژه</h4><p>برد پروژه — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-17-outputs.webp" alt="خروجی تسک‌های انجام‌شده — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>خروجی تسک‌های انجام‌شده</h4><p>خروجی تسک‌های انجام‌شده — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-18-poll.webp" alt="نظرسنجی — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>نظرسنجی</h4><p>نظرسنجی — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-19-github.webp" alt="حساب گیت — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>حساب گیت</h4><p>حساب گیت — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-20-pending.webp" alt="افراد معلق — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>افراد معلق</h4><p>افراد معلق — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-21-saturday.webp" alt="جلسه شنبه — مدیر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>جلسه شنبه</h4><p>جلسه شنبه — مدیر پروژه</p></div>
+        </article>
+      </div></div>
+      <div class="gallery-role"><h4>عضو تیم · 13 نما</h4><div class="gallery-grid bot-grid">
+        <article class="gallery-card">
+          <img src="assets/bot-member-main.webp" alt="منوی اصلی — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>منوی اصلی</h4><p>منوی اصلی عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-01-my-tasks.webp" alt="کارهای من — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>کارهای من</h4><p>کارهای من — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-02-week.webp" alt="این هفته — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>این هفته</h4><p>این هفته — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-03-report.webp" alt="گزارش کار — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>گزارش کار</h4><p>گزارش کار — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-04-search.webp" alt="جستجو — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>جستجو</h4><p>جستجو — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-05-profile.webp" alt="پرونده من — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>پرونده من</h4><p>پرونده من — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-06-help.webp" alt="راهنما — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>راهنما</h4><p>راهنما — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-07-handoff.webp" alt="تحویل بین نفرات — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>تحویل بین نفرات</h4><p>تحویل بین نفرات — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-08-request-meeting.webp" alt="درخواست جلسه آنلاین — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>درخواست جلسه آنلاین</h4><p>درخواست جلسه آنلاین — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-09-board.webp" alt="برد پروژه — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>برد پروژه</h4><p>برد پروژه — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-10-outputs.webp" alt="خروجی تسک‌های انجام‌شده — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>خروجی تسک‌های انجام‌شده</h4><p>خروجی تسک‌های انجام‌شده — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-11-github.webp" alt="حساب گیت — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>حساب گیت</h4><p>حساب گیت — عضو تیم</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-member-12-reminder.webp" alt="یادم بیانداز — عضو تیم در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>یادم بیانداز</h4><p>یادم بیانداز — عضو تیم</p></div>
+        </article>
+      </div></div>
+      <div class="gallery-role"><h4>ناظر پروژه · 8 نما</h4><div class="gallery-grid bot-grid">
+        <article class="gallery-card">
+          <img src="assets/bot-observer-main.webp" alt="منوی اصلی — ناظر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>منوی اصلی</h4><p>منوی اصلی ناظر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-observer-01-progress.webp" alt="پیشرفت پروژه — ناظر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>پیشرفت پروژه</h4><p>پیشرفت پروژه — ناظر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-observer-02-who-late.webp" alt="چه کسی عقب است — ناظر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>چه کسی عقب است</h4><p>چه کسی عقب است — ناظر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-observer-03-team-reports.webp" alt="گزارش‌های تیم — ناظر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>گزارش‌های تیم</h4><p>گزارش‌های تیم — ناظر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-observer-04-late-tasks.webp" alt="کارهای عقب‌افتاده — ناظر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>کارهای عقب‌افتاده</h4><p>کارهای عقب‌افتاده — ناظر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-observer-05-profile.webp" alt="پرونده من — ناظر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>پرونده من</h4><p>پرونده من — ناظر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-observer-06-help.webp" alt="راهنما — ناظر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>راهنما</h4><p>راهنما — ناظر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-observer-07-board.webp" alt="برد پروژه — ناظر پروژه در ربات بله، نمای نمونه" width="500" height="1130" loading="lazy">
+          <div class="gallery-card-body"><h4>برد پروژه</h4><p>برد پروژه — ناظر پروژه</p></div>
+        </article>
+      </div></div>
     </div>
   </section>
 
@@ -377,7 +657,7 @@ td:first-child{font-weight:800}
         </ol>
         <div class="hero-actions" style="margin-top:24px"><a class="button button-primary" href="#contact">دریافت راهنمای نصب و دمو</a></div>
       </div>
-      <img class="install-img" src="assets/step-team.webp" alt="نمای نمونه تنظیم تیم و ربات" width="1600" height="1000" loading="lazy">
+      <img class="install-img" src="assets/panel-view-team.webp" alt="نمای نمونه تنظیم تیم و ربات" width="1600" height="1000" loading="lazy">
     </div>
   </section>
 
