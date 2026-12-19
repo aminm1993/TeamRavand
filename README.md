@@ -1,11 +1,11 @@
-# TeamRavand
+# TeamRavand | نرم افزار مدیریت پروژه فارسی با ربات بله
 
-## تیم روند؛ مدیریت پروژه و ربات بله
+Persian RTL project management software with a Bale bot, Kanban boards, Gantt charts, daily reports and task approvals. This repository hosts the product showcase.
 
 تیم روند یک پنل فارسی برای مدیریت پروژه و تیم است؛ از تعریف کار و گانت تا گزارش عضو تیم، بررسی مدیر و یادآوری‌های خودکار.
 
 - [دیدن صفحه معرفی و فروش](https://aminm1993.github.io/TeamRavand/)
-- [باز کردن نسخه HTML در مخزن](index.html)
+- [دموی تعاملی ربات بله](https://aminm1993.github.io/TeamRavand/#demo) · [گالری مدیر، عضو و ناظر](https://aminm1993.github.io/TeamRavand/#bot-gallery)
 
 ### امکانات
 
@@ -24,4 +24,9 @@
 شماره تماس: [0930 993 9247](tel:+989309939247)
 گفتگو در واتس‌اپ: [wa.me/989309939247](https://wa.me/989309939247)
 
-> تصاویر داخلی با داده فرضی تهیه شده‌اند. متن معرفی برای Bale و Telegram نوشته شده است؛ اتصال فنی تلگرام در کد فعلی نیازمند پیاده‌سازی جداگانه است.
+### نمونه ربات بله
+| بررسی مدیر | گزارش عضو تیم | پیشرفت برای ناظر |
+|---|---|---|
+| ![بررسی کار](assets/bot-manager-01-review.webp) | ![گزارش روزانه](assets/bot-member-03-report.webp) | ![پیشرفت](assets/bot-observer-01-progress.webp) |
+
+این مخزن شامل صفحه معرفی محصول است. تصاویر ربات بازسازی شده‌اند و اطلاعات دمو ساختگی است. نسخه فعلی با بله کار می‌کند. اتصال تلگرام نیاز به توسعه جداگانه دارد.

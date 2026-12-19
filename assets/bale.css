@@ -1,0 +1,20 @@
+.bale{container-type:inline-size;color:#17233b;line-height:1.65;text-align:right;background:#f8fafc;overflow:hidden}
+.bale *{box-sizing:border-box}
+.bale .bar{background:#00b699;color:white;padding:2cqw 4cqw;font-size:3.7cqw;display:flex;align-items:center;gap:3cqw}
+.bale .bar:before{content:'⋮';font-size:5cqw}
+.bale .bar:after{content:'←';margin-right:auto;font-size:6cqw}
+.bale .bar i{width:10cqw;height:10cqw;border-radius:50%;background:url(avatar.png) center/cover}
+.bale small{display:block;font-size:3cqw;color:#e0fff8}
+.bale .system{background:#00b699;direction:ltr;display:flex;justify-content:space-between;font-size:3.4cqw;padding:2cqw 5cqw 0}
+.bale .wall{height:105cqw;background:#f1f1f3 url("pattern.svg") repeat;background-size:44cqw;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:2cqw 2.3cqw;gap:1cqw;font-size:3.65cqw}
+.bale .wall>*{flex:none}
+.bale .bubble,.bale .sent{background:white;border-radius:3cqw 3cqw 3cqw 0;padding:1.4cqw 3cqw;width:80%;margin-right:auto;position:relative;box-shadow:0 .4cqw .6cqw #0002;white-space:pre-line}
+.bale .sent{width:fit-content;background:#dbfaf6;margin:0 0 0 auto;border-radius:3cqw 3cqw 0 3cqw}
+.bale .bubble:before{content:'➦';position:absolute;bottom:0;right:-11cqw;background:#0003;color:white;border-radius:50%;width:9cqw;text-align:center;font-size:5cqw}
+.bale time{font-size:2.7cqw;color:#66717c;float:left;margin:1.5cqw 2cqw 0 0}
+.bale .action{text-align:center;background:#3335;color:white;width:80%;margin-right:auto;padding:2.2cqw;border-radius:2cqw;font-weight:bold}
+.bale .compose{display:flex;align-items:center;gap:4cqw;color:#657080;font-size:6cqw;padding:2cqw 4cqw;direction:ltr;border-bottom:1px solid #ddd}
+.bale .compose span{margin-left:auto;font-size:3.5cqw;direction:rtl}
+.bale .keyboard{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;padding:4cqw 2cqw;background:#fff;height:65cqw;overflow:hidden}
+.bale .keyboard>*{background:#ebedf2;color:#36445e;border-radius:2cqw;text-align:center;line-height:12.4cqw;font-size:3.4cqw;font-weight:bold}
+.bale .foot{background:#edf1f5;text-align:center;padding:2cqw;color:white;font-size:4cqw}
