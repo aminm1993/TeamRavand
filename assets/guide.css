@@ -2,3 +2,10 @@
 @media(max-width:800px){.grid,.story,.catalog header{grid-template-columns:1fr}nav{gap:10px;font-size:14px}article{padding:15px}}
 @page{size:A4;margin:12mm}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:14px;line-height:1.8}nav,footer,.web{display:none!important}main{width:100%}.catalog header{grid-template-columns:1fr 38%;padding:22px}.catalog header h1{font-size:24px}.grid{grid-template-columns:repeat(3,1fr);gap:10px}.catalog .tile{padding:13px}.tile span{font-size:14px}.tile strong{font-size:17px}h2{font-size:18px}.cta{padding:18px}}
+.offer,.extras>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px}
+.offer{margin:18px 0;background:#d9f6e8;border:1px solid #9eddbe;border-radius:16px}
+.offer strong{font-size:clamp(23px,3vw,32px);color:#00634c}
+.extras{background:white;border:1px solid #d6e7de;border-radius:16px;margin-bottom:12px}
+.extras>div+div{border-top:1px solid #d6e7de}
+.extras b{color:#05765a}.extras small{color:#556c66}
+@media print{.catalog{font-size:13px;line-height:1.55}.catalog h2,.catalog .grid,.catalog .cta,.offer{margin:12px 0}.extras>div,.offer,.catalog aside{padding:7px 12px}.offer strong{font-size:21px}.catalog .tile span{font-size:13px;margin-top:4px}.catalog header{padding:14px}.catalog .cta{padding:12px}}
