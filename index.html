@@ -251,9 +251,9 @@ section[id]{scroll-margin-top:85px}
 <h2>از تحویل کار تا تصمیم مدیر</h2>
 <p>در پروژه فرضی فروشگاه باران، لیلا صفحه محصول را تحویل می‌دهد. نقش و گزینه‌های داخل گوشی را انتخاب کنید تا همین کار را از دید هر نفر ببینید.</p>
 <div id="roles"></div>
-<p>برای دیدن ادامه منوی مدیر، داخل صفحه‌کلید گوشی به پایین بروید. این شبیه‌سازی با داده نمونه است. انتخاب‌ها فقط روی همین صفحه نمایش داده می‌شوند.</p>
-<a class="button button-primary" href="#contact">درخواست دمو برای تیم من</a>　<a href="#bot-gallery">دیدن ۴۳ نمای ربات</a></div>
-<div class="device bale">
+<p><button id="inspect" class="button button-primary">دیدن جزئیات کار و بررسی تحویل</button><br>برای دیدن دکمه‌های تایید و برگشت، داخل پیام کار پایین بروید. برای دیدن ادامه منوی مدیر، داخل صفحه‌کلید گوشی به پایین بروید. این شبیه‌سازی با داده نمونه است. انتخاب‌ها فقط روی همین صفحه نمایش داده می‌شوند.</p>
+<a class="button button-primary" href="#contact">درخواست دمو برای تیم من</a>　<a href="#bot-gallery">دیدن ۴۵ نمای ربات</a></div>
+<div class="device bale" id="task-demo">
 <div class="bar"><i></i><div>تیم روند | دستیار پروژه<small>بازو</small></div></div>
 <div class="wall" aria-live="polite"><div class="sent" id="cmd"></div><div class="bubble" id="response"></div><button class="action" id="back">🏠 بازگشت به منو</button></div>
 <div class="compose">⊕ ☺ <span>پیام...</span> ⓥ ♩</div><div class="keyboard" id="keys"></div>
@@ -421,7 +421,7 @@ section[id]{scroll-margin-top:85px}
       <div class="section-head">
         <div class="eyebrow">راهنمای تصویری کامل</div>
         <h2>هر منو را جدا ببینید</h2>
-        <p>۱۶ نمای پنل مدیریت و ۴۳ نمای ربات؛ از ورود تا گزارش، بررسی، جلسه و تنظیمات خودکار.</p>
+        <p>۱۶ نمای پنل مدیریت و ۴۵ نمای ربات؛ از ورود تا گزارش، بررسی، جلسه و تنظیمات خودکار.</p>
       </div>
       <div class="gallery-intro">
         <div class="notice">تصویرهای پنل از ساختار همین پنل و با داده نمونه پروژه ساخته شده‌اند. هیچ شماره موبایل، رمز یا توکنی در تصویرها نیست.</div>
@@ -494,8 +494,8 @@ section[id]{scroll-margin-top:85px}
           <div class="gallery-card-body"><h4>پشتیبان و امنیت</h4><p>خروجی JSON و CSV و نکات نگه‌داری امن داده.</p></div>
         </article>
       </div>
-      <div class="gallery-title" id="bot-gallery"><h3>ربات بله · ۴۳ نما</h3><span>منوی اصلی و هر زیرمنوی نقش‌ها</span></div>
-      <div class="gallery-role"><h4>مدیر پروژه · 22 نما</h4><div class="gallery-grid bot-grid">
+      <div class="gallery-title" id="bot-gallery"><h3>ربات بله · ۴۵ نما</h3><span>منوی اصلی و هر زیرمنوی نقش‌ها</span></div>
+      <div class="gallery-role"><h4>مدیر پروژه · ۲۴ نما</h4><div class="gallery-grid bot-grid">
         <article class="gallery-card">
           <img src="assets/bot-manager-main.webp" alt="منوی اصلی — مدیر پروژه در ربات بله، نمای نمونه" width="576" height="1272" loading="lazy">
           <div class="gallery-card-body"><h4>منوی اصلی</h4><p>منوی اصلی مدیر پروژه</p></div>
@@ -503,6 +503,14 @@ section[id]{scroll-margin-top:85px}
         <article class="gallery-card">
           <img src="assets/bot-manager-01-review.webp" alt="منتظر بررسی — مدیر پروژه در ربات بله، نمای نمونه" width="576" height="1272" loading="lazy">
           <div class="gallery-card-body"><h4>منتظر بررسی</h4><p>منتظر بررسی — مدیر پروژه</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-task-start.webp" alt="جزئیات کار و پیشرفت در ربات بله" width="576" height="1272" loading="lazy">
+          <div class="gallery-card-body"><h4>جزئیات کار و پیشرفت</h4><p>مسئول، مهلت، چک‌لیست و معیار پایان کار</p></div>
+        </article>
+        <article class="gallery-card">
+          <img src="assets/bot-manager-task-end.webp" alt="بررسی فایل تحویلی در ربات بله" width="576" height="1272" loading="lazy">
+          <div class="gallery-card-body"><h4>بررسی فایل تحویلی</h4><p>تایید، برگشت با نظر و تاریخچه پیام‌ها</p></div>
         </article>
         <article class="gallery-card">
           <img src="assets/bot-manager-02-messages.webp" alt="پیام‌های تیم — مدیر پروژه در ربات بله، نمای نمونه" width="576" height="1272" loading="lazy">
@@ -795,7 +803,65 @@ const roles=document.querySelector('#roles'),keys=document.querySelector('#keys'
 function choice(box,title,active,fn){
  const b=document.createElement('button');b.textContent=title;b.setAttribute('aria-pressed',active);b.onclick=fn;box.append(b)
 }
+const device=document.querySelector('.device'),wall=chat.parentElement,back=document.querySelector('#back')
+const card=`<b>🟣 T-121 · طراحی صفحه محصول فروشگاه باران</b>
+ـــــــــــــــــــــــــــــــــــــ
+👥 لیلا بهار
+📅 ۲۲ آذر تا شنبه <u>۲۸ آذر ۱۴۰۵</u>
+📍 منتظر بررسی · ▰▰▰▰▰▰▰▰▰▱ ۹۰٪
+📤 <b>تحویل برای بررسی</b> · لیلا بهار، شنبه ۲۸ آذر ساعت ۱۴:۰۰
+
+🧩 <b>چه چیزهایی باید انجام شود</b> (۳ از ۳)
+✅ تصویر، قیمت و انتخاب رنگ را در نسخه موبایل و دسکتاپ کنار هم قرار بده.
+✅ جدول مشخصات را برای صفحه باریک طراحی کن.
+✅ حالت کالای ناموجود را با امکان اطلاع از موجودی نشان بده.
+
+📦 <b>خروجی تحویلی</b>
+فایل طراحی صفحه محصول در دو اندازه، همراه نمونه کالای ناموجود.
+
+🏁 <b>کی تمام حساب می‌شود</b>
+در هر دو اندازه، قیمت و موجودی مشخص باشد و جدول بدون اسکرول افقی خوانده شود.
+
+🔗 پیش‌نیاز · عکس محصول و فهرست مشخصات از T-111
+📜 بند قرارداد · طراحی فروشگاه، بند ۳
+
+💬 <b>آخرین پیام</b> (لیلا بهار، ۲۸ آذر)
+نسخه موبایل و دسکتاپ آماده بررسی است.
+📎 <u dir="ltr">product-page.pdf</u><time>۱۴:۰۰</time>`
+const samples=[
+ ['📎 فایل نمونه','product-page.pdf · دو صفحه\nصفحه ۱ · طراحی دسکتاپ و انتخاب رنگ\nصفحه ۲ · نمایش موبایل و کالای ناموجود\nدر این دمو فایل واقعی دانلود نمی‌شود.'],
+ ['💬 نمونه نظر برای لیلا بهار','لطفا اندازه نوشته قیمت را در نسخه موبایل کمی بزرگ‌تر کن.'],
+ ['🤝 نمونه تحویل بین نفرات','از لیلا بهار به آرش نیکان\nمرحله بعد · پیاده‌سازی صفحه محصول\nپیوست · product-page.pdf'],
+ ['🗂 تاریخچه پیام‌ها','۲۷ آذر · مدیر پروژه\nلطفا حالت کالای ناموجود را هم اضافه کن.\n\n۲۸ آذر · لیلا بهار\nحالت ناموجود اضافه شد. نسخه موبایل و دسکتاپ آماده بررسی است.\n📎 product-page.pdf']
+]
+function openCard(view=-1){
+ device.classList.add('reading')
+ document.querySelectorAll('.device .decision').forEach(el=>el.remove())
+ const box=document.createElement('div')
+ box.className='decision taskButtons'
+ function add(label,fn,wide=false){
+  const b=document.createElement('button')
+  b.className='action'+(wide?' wide':'');b.textContent=label;b.onclick=fn;box.append(b)
+ }
+ if(view<0){
+  chat.innerHTML=card
+  add('✅ تایید و بستن',()=>showRole(1,-2))
+  add('↩️ برگرداندن با نظر',()=>showRole(1,-3))
+  add('📎 لیلا بهار · ۲۸ آذر · product-page.pdf',()=>openCard(0),true)
+  add('💬 نظر برای لیلا بهار',()=>openCard(1),true)
+  add('🤝 تحویل بین نفرات',()=>openCard(2),true)
+  add('🗂 تاریخچه پیام‌ها',()=>openCard(3))
+  add('↩️ فهرست کارها',()=>showRole(1))
+ }else{
+  chat.textContent=samples[view].join('\n\n')+'\n\nنمایش آزمایشی · چیزی ارسال نمی‌شود.'
+  add('↩️ بازگشت به جزئیات کار',()=>openCard(-2),true)
+ }
+ back.before(box);wall.scrollTop=view===-2?wall.scrollHeight:0
+}
 function showRole(i,j=1){
+ if(i===1&&j===-1){openCard();return}
+ device.classList.remove('reading')
+
  roles.replaceChildren();keys.replaceChildren();chat.replaceChildren()
  flows.forEach(([name],k)=>choice(roles,name,k===i,()=>showRole(k)))
  flows[i].forEach((row,k)=>{
@@ -804,9 +870,9 @@ function showRole(i,j=1){
  const row=j<0?decisions[-j-1]:flows[i][j]
  document.querySelector('#cmd').textContent=row[0]
  document.querySelectorAll('.device .decision').forEach(el=>el.remove())
- if(i===1 && (j===1||j===-1)){
+ if(i===1 && (j===1)){
   const back=document.querySelector('#back')
-  for(const k of j===1?[1]:[2,3]){
+  for(const k of [1]){
    const b=document.createElement('button');b.className='action decision'
    b.textContent=k===1?'🟣 T-121 · لیلا بهار':decisions[k-1][0]
    b.onclick=()=>showRole(1,-k);back.before(b)
@@ -818,7 +884,9 @@ function showRole(i,j=1){
  chat.textContent=row.slice(1).join('\n')+'\n۱۵:۵۴'
  document.querySelector('#back').onclick=()=>showRole(i)
 }
+document.querySelector('#inspect').onclick=()=>{showRole(1);openCard();device.scrollIntoView({block:'center'})}
 showRole(1)
+if(location.hash==='#task-demo')openCard()
 const modal=document.querySelector('#zoom'),large=modal.querySelector('img')
 document.querySelectorAll('main img').forEach(img=>{
  img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','بزرگنمایی '+img.alt)
